@@ -1,6 +1,7 @@
 {
   "name": "containers-template",
   "description": "Build a Container-enabled Worker",
+  "packageManager": "bun@1.3.13",
   "cloudflare": {
     "label": "Containers Starter",
     "products": [

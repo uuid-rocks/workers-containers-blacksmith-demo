@@ -23,19 +23,13 @@ npm create cloudflare@latest -- --template=cloudflare/templates/containers-templ
 First, run:
 
 ```bash
-npm install
-# or
-yarn install
-# or
-pnpm install
-# or
 bun install
 ```
 
-Then run the development server (using the package manager of your choice):
+Then run the development server:
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 Open [http://localhost:8787](http://localhost:8787) with your browser to see the result.
@@ -47,7 +41,7 @@ editing your Container by editing the content of `container_src`.
 
 | Command          | Action                                |
 | :--------------- | :------------------------------------ |
-| `npm run deploy` | Deploy your application to Cloudflare |
+| `bun run deploy` | Deploy your application to Cloudflare |
 
 ## Learn More
 
