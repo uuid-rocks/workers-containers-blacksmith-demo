@@ -1,0 +1,19 @@
+[project]
+name = "st-api"
+version = "0.1.0"
+description = "Shop Titans text classification API for extracting digits from images"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+	"fastapi[standard]>=0.100.0",
+	"uvicorn[standard]>=0.30.0",
+	"numpy>=2.2.4",
+	"pillow>=11.2.1",
+	"scikit-learn>=1.6.1",
+	"python-multipart>=0.0.6",
+	"opencv-python-headless>=4.8.0",
+	"pydantic>=2.11.5",
+]
+
+[dependency-groups]
+dev = ["requests>=2.31.0", "aiohttp>=3.9.0", "basedpyright>=1.31.1"]
