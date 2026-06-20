@@ -36,6 +36,23 @@ jobs:
         run: bun run check:types
       - name: Setup Docker builder
         uses: useblacksmith/setup-docker-builder@v1
+        with:
+          nofallback: "true"
+      - name: Route Wrangler Docker builds through Buildx
+        run: |
+          cat > "$RUNNER_TEMP/docker-buildx-wrapper" <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+
+          if [[ "${1:-}" == "build" ]]; then
+            shift
+            exec docker buildx build "$@"
+          fi
+
+          exec docker "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/docker-buildx-wrapper"
+          echo "WRANGLER_DOCKER_BIN=$RUNNER_TEMP/docker-buildx-wrapper" >> "$GITHUB_ENV"
       - name: Deploy Worker
         run: bun run deploy
         env:
