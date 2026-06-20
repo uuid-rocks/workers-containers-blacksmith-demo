@@ -43,6 +43,15 @@ editing your Container by editing the content of `container_src`.
 | :--------------- | :------------------------------------ |
 | `bun run deploy` | Deploy your application to Cloudflare |
 
+### GitHub Actions auto deploy
+
+This repo deploys automatically on pushes to `main` using `.github/workflows/deploy.yml`. The workflow runs on Blacksmith's `blacksmith-2vcpu-ubuntu-2404` runner and configures Blacksmith's Docker builder before `wrangler deploy` builds the container image.
+
+Configure these repository secrets in GitHub before relying on the workflow:
+
+- `CLOUDFLARE_API_TOKEN` - a Cloudflare API token scoped to the target account with Workers Scripts edit access.
+- `CLOUDFLARE_ACCOUNT_ID` - the Cloudflare account ID that owns the Worker.
+
 ## Learn More
 
 To learn more about Containers, take a look at the following resources:
