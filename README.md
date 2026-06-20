@@ -45,7 +45,7 @@ editing your Container by editing the content of `container_src`.
 
 ### GitHub Actions auto deploy
 
-This repo deploys automatically on pushes to `main` using `.github/workflows/deploy.yml`. The workflow runs on Blacksmith's `blacksmith-2vcpu-ubuntu-2404` runner and configures Blacksmith's Docker builder before `wrangler deploy` builds the container image.
+This repo deploys automatically on pushes to `main` using `.github/workflows/deploy.yml`. The workflow runs on Blacksmith's `blacksmith-4vcpu-ubuntu-2404` runner, installs Node.js 24 for Wrangler, and configures Blacksmith's Docker builder before `wrangler deploy` builds the container image.
 
 Configure these repository secrets in GitHub before relying on the workflow:
 
